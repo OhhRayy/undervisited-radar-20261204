@@ -1,7 +1,9 @@
 """Undervisited Radar: rank the Roblox games most likely to break out.
 
-Reads one snapshot JSON from /input/<id>.in and writes a ranked list of at
-most 10 eligible game ids (visits < 25,000) to /output/<id>.out.
+Reads one snapshot JSON from the input directory (the MAKEFUN_INPUT_DIR
+environment variable, or /input) and writes a ranked list of at most 10
+eligible game ids (visits under 25,000) to the output directory
+(MAKEFUN_OUTPUT_DIR, or /output): one <id>.out per <id>.in.
 
 Method: a logistic-regression forecaster fitted on the 12 public practice
 snapshots.  Each game is scored from its growth trend (log-linear slopes of
@@ -19,8 +21,8 @@ import math
 import os
 import sys
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 # Logistic regression fitted on the 12 public practice snapshots
 # (2325 eligible games, 68 breakouts; L2 lambda 1.0, 400 gradient steps).
